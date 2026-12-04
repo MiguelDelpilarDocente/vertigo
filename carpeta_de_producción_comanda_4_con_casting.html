@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>COMANDA 4 | Carpeta de Producción</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Bebas Neue, Courier Prime, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            900: '#070707',
+                            800: '#0D0D0D',
+                            700: '#141414',
+                            600: '#1F1F1F',
+                            500: '#2A2A2A',
+                        },
+                        crimson: {
+                            light: '#B01E25',
+                            DEFAULT: '#8E0000',
+                            dark: '#5C0000',
+                        },
+                        surgical: {
+                            light: '#2A5245',
+                            DEFAULT: '#1F3B34',
+                            dark: '#142622',
+                        },
+                        limevertigo: {
+                            DEFAULT: '#bbfb00',
+                            glow: 'rgba(187, 251, 0, 0.45)',
+                        },
+                        ticket: {
+                            bg: '#EAE6DD',
+                            text: '#1C1917',
+                            border: '#D3CEBE',
+                        },
+                        bone: '#F5F5F0',
+                    },
+                    fontFamily: {
+                        logo: ['"DCC - Ash"', 'sans-serif'],
+                        display: ['"Bebas Neue"', 'sans-serif'],
+                        mono: ['"Courier Prime"', 'monospace'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Tipografía local DCC - Ash */
+        @font-face {
+            font-family: 'DCC - Ash';
+            src: url('fonts/DCC-Ash.otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Prevent accidental horizontal scrolling */
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0D0D0D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8E0000;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B01E25;
+        }
+
+        /* Hide scrollbars for swipeable pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Ticket jagged zigzag edges */
+        .ticket-edge-bottom {
+            background-size: 14px 14px;
+            background-repeat: repeat-x;
+            background-position: bottom;
+            padding-bottom: 12px;
+            background-image: radial-gradient(circle at 7px 14px, transparent 7px, #EAE6DD 7.5px);
+        }
+        
+        .ticket-edge-top {
+            background-size: 14px 14px;
+            background-repeat: repeat-x;
+            background-position: top;
+            padding-top: 12px;
+            background-image: radial-gradient(circle at 7px 0px, transparent 7px, #EAE6DD 7.5px);
+        }
+
+        /* Subtle grid background */
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* Red glow text */
+        .text-glow-red {
+            text-shadow: 0 0 25px rgba(176, 30, 37, 0.6);
+        }
+
+        /* Logo glow */
+        .vertigo-glow {
+            filter: drop-shadow(0 0 8px rgba(187, 251, 0, 0.45));
+            transition: filter 0.3s ease, transform 0.3s ease;
+        }
+        .vertigo-glow:hover {
+            filter: drop-shadow(0 0 14px rgba(187, 251, 0, 0.75));
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+
+<body class="bg-dark-900 text-bone font-sans antialiased bg-grid-pattern min-h-screen selection:bg-crimson selection:text-white pt-16 sm:pt-20 pb-20">
+
+    <!-- Fixed Permanent Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-dark-900/95 border-b border-dark-600/90 shadow-2xl transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between relative">
+            
+            <!-- Left Branding: Vertigo Logo con tipografía DCC - ASH -->
+            <div class="flex items-center z-10">
+                <a href="#hero" class="flex items-center group py-1" title="Vértigo Producciones">
+                    <img 
+                        src="logo-01.png" 
+                        alt="Logo VÉRTIGO Producciones" 
+                        class="h-7 sm:h-9 md:h-10 w-auto object-contain vertigo-glow"
+                        onerror="this.onerror=null; this.outerHTML='<span class=\'font-logo text-xl sm:text-2xl tracking-[0.2em] text-[#bbfb00] vertigo-glow font-bold\'>VÉRTIGO</span>';"
+                    />
+                </a>
+            </div>
+
+            <!-- Centered Desktop Nav Pill -->
+            <nav class="hidden lg:flex absolute inset-x-0 mx-auto justify-center pointer-events-none z-10">
+                <div class="pointer-events-auto flex items-center space-x-1 xl:space-x-2 text-xs tracking-wider uppercase font-mono bg-dark-800/95 px-3 py-1.5 rounded-full border border-dark-600/80 shadow-2xl backdrop-blur-md">
+                    <a href="#ficha" class="px-2.5 py-1 text-gray-300 hover:text-white hover:bg-dark-700 rounded-full transition-all border border-transparent hover:border-crimson/50">01. Ficha</a>
+                    <a href="#desarrollo" class="px-2.5 py-1 text-gray-300 hover:text-white hover:bg-dark-700 rounded-full transition-all border border-transparent hover:border-crimson/50">02. Desarrollo</a>
+                    <a href="#preproduccion" class="px-2.5 py-1 text-gray-300 hover:text-white hover:bg-dark-700 rounded-full transition-all border border-transparent hover:border-crimson/50">03. Preproducción</a>
+                    <a href="#produccion" class="px-2.5 py-1 text-gray-300 hover:text-white hover:bg-dark-700 rounded-full transition-all border border-transparent hover:border-crimson/50">04. Producción</a>
+                    <a href="#difusion" class="px-2.5 py-1 text-gray-300 hover:text-white hover:bg-dark-700 rounded-full transition-all border border-transparent hover:border-surgical/40">06. Difusión</a>
+                </div>
+            </nav>
+
+            <!-- Right Status Badge (Desktop) -->
+            <div class="hidden sm:flex items-center gap-3 z-10">
+                <div class="flex items-center gap-2 text-[11px] font-mono text-gray-400 bg-dark-800/90 px-3 py-1.5 rounded-full border border-dark-700 shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-crimson animate-pulse"></span>
+                    <span class="tracking-widest uppercase text-bone font-bold">COMANDA 4</span>
+                </div>
+            </div>
+
+            <!-- Hamburger Button for Mobile / Tablet -->
+            <div class="flex items-center lg:hidden z-20">
+                <button 
+                    id="mobile-menu-toggle"
+                    onclick="toggleMobileMenu()" 
+                    aria-label="Abrir menú de navegación"
+                    class="p-2.5 rounded-lg bg-dark-800 border border-dark-600 text-bone hover:text-white hover:border-crimson focus:outline-none transition-all active:scale-95 flex items-center justify-center">
+                    <i id="hamburger-icon" class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Slide-down Mobile Menu Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-dark-900/98 border-b border-dark-700 backdrop-blur-2xl px-4 pt-3 pb-6 space-y-2 font-mono text-xs uppercase tracking-wider shadow-2xl max-h-[80vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 border-b border-dark-700">
+                <span class="text-stone-400 text-[11px]">// NAVEGACIÓN RÁPIDA</span>
+                <span class="text-crimson-light font-bold text-[10px] bg-crimson/10 px-2 py-0.5 rounded border border-crimson/30">MESA 4</span>
+            </div>
+            <a href="#hero" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded text-stone-200 hover:bg-dark-800 hover:text-white border border-transparent hover:border-dark-600">
+                <i class="fa-solid fa-home text-crimson mr-2"></i> Inicio
+            </a>
+            <a href="#ficha" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded text-stone-200 hover:bg-dark-800 hover:text-white border border-transparent hover:border-dark-600">
+                <i class="fa-solid fa-receipt text-crimson mr-2"></i> 01. Ficha Técnica & Sinopsis
+            </a>
+            <a href="#desarrollo" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded text-stone-200 hover:bg-dark-800 hover:text-white border border-transparent hover:border-dark-600">
+                <i class="fa-solid fa-lightbulb text-crimson mr-2"></i> 02. Desarrollo & Referencias
+            </a>
+            <a href="#preproduccion" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded text-stone-200 hover:bg-dark-800 hover:text-white border border-transparent hover:border-dark-600">
+                <i class="fa-solid fa-users-viewfinder text-crimson mr-2"></i> 03. Preproducción & Casting
+            </a>
+            <a href="#produccion" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded text-stone-200 hover:bg-dark-800 hover:text-white border border-transparent hover:border-dark-600">
+                <i class="fa-solid fa-clapperboard text-crimson mr-2"></i> 04. Producción & Bitácora BTS
+            </a>
+            <a href="#difusion" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded text-stone-200 hover:bg-dark-800 hover:text-white border border-transparent hover:border-surgical">
+                <i class="fa-solid fa-bullhorn text-surgical-light mr-2"></i> 06. Difusión & Póster
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-8 space-y-16 sm:space-y-24">
+
+        <!-- SECTION 1: FICHA TÉCNICA -->
+        <section id="hero" class="relative pt-4 sm:pt-8">
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+                <span class="text-[11px] sm:text-xs uppercase font-mono tracking-widest text-crimson-light bg-crimson/10 px-2.5 py-1 border border-crimson/40 rounded">
+                    Carpeta de Producción
+                </span>
+                <span class="text-[11px] sm:text-xs font-mono text-gray-500">PROYECTO AUDIOVISUAL DE VÉRTIGO</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-7 space-y-4 sm:space-y-6">
+                    <!-- Título COMANDA 4 exclusivamente con DCC - ASH -->
+                    <h1 class="font-logo text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tight leading-none text-bone text-glow-red break-words">
+                        COMANDA <span class="text-crimson">4</span>
+                    </h1>
+                    <p class="font-display text-xl sm:text-2xl md:text-3xl text-gray-300 tracking-wider">
+                        "La cuenta ha sido saldada"
+                    </p>
+                    <p class="text-gray-400 text-xs sm:text-sm md:text-base leading-relaxed font-sans max-w-xl">
+                        Cuando el hombre que destruyó su infancia aparece en el restaurante donde trabaja, una cocinera debe enfrentar su mayor trauma mientras la tensión del servicio empuja sus emociones al punto de quiebre.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2 sm:gap-3 pt-2 font-mono text-xs">
+                        <div class="bg-dark-800 border border-dark-600 px-3 py-1.5 sm:py-2 rounded flex items-center gap-2">
+                            <i class="fa-solid fa-film text-crimson text-xs"></i>
+                            <span class="text-[11px] sm:text-xs">Drama · Thriller · Tragicomedia</span>
+                        </div>
+                        <div class="bg-dark-800 border border-dark-600 px-3 py-1.5 sm:py-2 rounded flex items-center gap-2">
+                            <i class="fa-regular fa-clock text-surgical-light text-xs"></i>
+                            <span class="text-[11px] sm:text-xs">12:34 Minutos</span>
+                        </div>
+                        <div class="bg-dark-800 border border-dark-600 px-3 py-1.5 sm:py-2 rounded flex items-center gap-2">
+                            <i class="fa-solid fa-expand text-gray-400 text-xs"></i>
+                            <span class="text-[11px] sm:text-xs">Full HD 1920x1080</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ticket Card -->
+                <div id="ficha" class="lg:col-span-5 relative w-full">
+                    <div class="bg-ticket-bg text-ticket-text font-mono p-5 sm:p-7 rounded-t shadow-2xl relative border-t-4 border-crimson ticket-edge-bottom">
+                        <div class="text-center pb-3 border-b-2 border-dashed border-stone-400 space-y-1">
+                            <div class="font-display text-2xl sm:text-3xl md:text-4xl tracking-widest uppercase text-stone-900">ESTUDIOS VÉRTIGO</div>
+                            <div class="text-[11px] text-stone-600 font-bold">COMANDA 04 • MESA 04</div>
+                        </div>
+
+                        <div class="py-4 space-y-3 sm:space-y-4 text-xs leading-relaxed border-b-2 border-dashed border-stone-400">
+                            <div class="pt-1">
+                                <span class="font-bold text-stone-900 uppercase block tracking-wider mb-1">[SINOPSIS]</span>
+                                <p class="text-stone-700 text-[11px] leading-relaxed">
+                                    Elena, una joven cocinera que divide su tiempo entre dos empleos para mantenerse a sí misma y a su familia, enfrenta una noche decisiva cuando reconoce entre los clientes del restaurante donde trabaja a un hombre de su pasado. Mientras el servicio se vuelve cada vez más caótico, un impulso de venganza la lleva a tomar una decisión irreversible que amenaza con cambiar la vida de todos los presentes.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 text-[11px]">
+                                <div class="bg-stone-200/50 p-2 rounded">
+                                    <span class="font-bold uppercase text-stone-700 block text-[10px]">GÉNERO:</span>
+                                    <p class="text-stone-900 font-bold">Drama · Thriller</p>
+                                </div>
+                                <div class="bg-stone-200/50 p-2 rounded">
+                                    <span class="font-bold uppercase text-stone-700 block text-[10px]">DURACIÓN:</span>
+                                    <p class="text-stone-900 font-bold">15 minutos</p>
+                                </div>
+                                <div class="bg-stone-200/50 p-2 rounded">
+                                    <span class="font-bold uppercase text-stone-700 block text-[10px]">FORMATO:</span>
+                                    <p class="text-stone-900 font-bold">Full HD 1920x1080</p>
+                                </div>
+                                <div class="bg-stone-200/50 p-2 rounded">
+                                    <span class="font-bold uppercase text-stone-700 block text-[10px]">AÑO:</span>
+                                    <p class="text-stone-900 font-bold">2026</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: DESARROLLO DE LA IDEA -->
+        <section id="desarrollo" class="space-y-6 sm:space-y-8 scroll-mt-20">
+            <div class="border-b border-dark-600 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="text-xs font-mono text-crimson-light uppercase tracking-widest block mb-1">02 //</span>
+                    <h2 class="font-display text-4xl sm:text-5xl tracking-wide text-bone">DESARROLLO DE LA IDEA</h2>
+                </div>
+            </div>
+
+            <!-- Referencias cinematográficas -->
+            <div class="bg-dark-800 border border-dark-600 rounded-lg p-5 sm:p-7 space-y-5">
+                <div class="border-b border-dark-600 pb-3">
+                    <h3 class="font-display text-2xl sm:text-3xl text-bone tracking-wide">REFERENCIAS CINEMATOGRÁFICAS</h3>
+                    <p class="text-xs text-gray-400 font-mono">LENGUAJE VISUAL, RITMO Y ATMÓSFERA PSICOLÓGICA</p>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+                    <div class="bg-dark-900 border border-dark-600 rounded p-2.5 sm:p-3 text-center space-y-2 hover:border-crimson transition-all duration-300 group">
+                        <div class="h-36 sm:h-44 md:h-52 bg-dark-700 rounded overflow-hidden relative border border-dark-500 shadow-md">
+                            <img 
+                                src="https://imgs.search.brave.com/Nzo_aNN1bbMQWiHETywYzug6_nrx2x04PTAhaXPb-CI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMuanVzdHdhdGNo/LmNvbS9wb3N0ZXIv/MzA3MTI3MDAxL3Mz/MzIvb2xkLWJveS5q/cGc" 
+                                alt="Oldboy Referencia" 
+                                class="w-full h-full object-cover filter contrast-125 brightness-90 group-hover:scale-105 group-hover:brightness-100 transition-all duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        </div>
+                        <div class="font-bold text-xs text-bone tracking-wide truncate">OLDBOY (2003)</div>
+                        <p class="text-[10px] text-gray-400 font-mono truncate">Park Chan-wook</p>
+                    </div>
+
+                    <div class="bg-dark-900 border border-dark-600 rounded p-2.5 sm:p-3 text-center space-y-2 hover:border-crimson transition-all duration-300 group">
+                        <div class="h-36 sm:h-44 md:h-52 bg-dark-700 rounded overflow-hidden relative border border-dark-500 shadow-md">
+                            <img 
+                                src="https://imgs.search.brave.com/Yl4JliIvxR5cejNackJc1T_VTIsJz60S_lVCUeT1fm8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL294NVc4Sjdl/ZW0wQ2p3SXJsZ3Zy/RGN1UVg5bC5qcGc" 
+                                alt="No other choice Referencia" 
+                                class="w-full h-full object-cover filter contrast-125 brightness-90 group-hover:scale-105 group-hover:brightness-100 transition-all duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        </div>
+                        <div class="font-bold text-xs text-bone tracking-wide truncate">NO OTHER CHOICE (2026)</div>
+                        <p class="text-[10px] text-gray-400 font-mono truncate">Park Chan-wook</p>
+                    </div>
+
+                    <div class="bg-dark-900 border border-dark-600 rounded p-2.5 sm:p-3 text-center space-y-2 hover:border-crimson transition-all duration-300 group">
+                        <div class="h-36 sm:h-44 md:h-52 bg-dark-700 rounded overflow-hidden relative border border-dark-500 shadow-md">
+                            <img 
+                                src="https://imgs.search.brave.com/NpjOPVxNJXJaYY6SG9eG9RrHMjQ_VXGRrNBnSbpezEA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9teW1v/ZGVybm1ldC5jb20v/d3Avd3AtY29udGVu/dC91cGxvYWRzLzIw/MjAvMDIvcGFyYXNp/dGUtZmlsbS10cmli/dXRlLTEuanBn" 
+                                alt="Parasitos Referencia" 
+                                class="w-full h-full object-cover filter contrast-125 brightness-90 group-hover:scale-105 group-hover:brightness-100 transition-all duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        </div>
+                        <div class="font-bold text-xs text-bone tracking-wide truncate">PARÁSITOS (2019)</div>
+                        <p class="text-[10px] text-gray-400 font-mono truncate">Bong Joon-ho</p>
+                    </div>
+
+                    <div class="bg-dark-900 border border-dark-600 rounded p-2.5 sm:p-3 text-center space-y-2 hover:border-surgical transition-all duration-300 group">
+                        <div class="h-36 sm:h-44 md:h-52 bg-dark-700 rounded overflow-hidden relative border border-dark-500 shadow-md">
+                            <img 
+                                src="https://imgs.search.brave.com/F3_VE9NC9_OmcCuHr4O6GJYSLhP4qM2esoiogSC8rBU/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9oaXBz/LmhlYXJzdGFwcHMu/Y29tL2htZy1wcm9k/L2ltYWdlcy9sYS1j/b2NpbmEtcG8tc3Rl/ci02NzJjOGM1ZmM5/NDhlLmpwZz9yZXNp/emU9OTgwOio" 
+                                alt="La Cocina Referencia" 
+                                class="w-full h-full object-cover filter contrast-125 brightness-90 group-hover:scale-105 group-hover:brightness-100 transition-all duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        </div>
+                        <div class="font-bold text-xs text-bone tracking-wide truncate">LA COCINA (2024)</div>
+                        <p class="text-[10px] text-gray-400 font-mono truncate">Alonso Ruizpalacios</p>
+                    </div>
+
+                    <div class="bg-dark-900 border border-dark-600 rounded p-2.5 sm:p-3 text-center space-y-2 hover:border-crimson transition-all duration-300 group col-span-2 sm:col-span-1">
+                        <div class="h-36 sm:h-44 md:h-52 bg-dark-700 rounded overflow-hidden relative border border-dark-500 shadow-md">
+                            <img 
+                                src="https://imgs.search.brave.com/9Zj-enClumc8LsFYkDS-9MMmxDhHTs6zmgdyyJl6WDE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzL2FhL2Nh/LzM4L2FhY2EzODZl/YWU2MmZiYTc0NWU5/Y2IyM2M2ZmQ4OTlh/LmpwZw" 
+                                alt="The Bear Referencia" 
+                                class="w-full h-full object-cover filter contrast-125 brightness-90 group-hover:scale-105 group-hover:brightness-100 transition-all duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        </div>
+                        <div class="font-bold text-xs text-bone tracking-wide truncate">THE BEAR (2022)</div>
+                        <p class="text-[10px] text-gray-400 font-mono truncate">Christopher Storer</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: PREPRODUCCIÓN -->
+        <section id="preproduccion" class="space-y-8 sm:space-y-10 scroll-mt-20">
+            <div class="border-b border-dark-600 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="text-xs font-mono text-crimson-light uppercase tracking-widest block mb-1">03 //</span>
+                    <h2 class="font-display text-4xl sm:text-5xl tracking-wide text-bone">PREPRODUCCIÓN</h2>
+                </div>
+            </div>
+            
+            <!-- PERFIL DE PERSONAJES -->
+            <div class="space-y-5">
+                <div>
+                    <h3 class="font-display text-2xl sm:text-3xl text-bone tracking-wide">CASTING & PERFIL DE PERSONAJES</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-5xl mx-auto">
+                    <!-- Character 1: ELENA -->
+                    <div class="bg-ticket-bg text-ticket-text font-mono rounded-t p-4 sm:p-5 shadow-lg border-t-4 border-crimson ticket-edge-bottom flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center border-b border-stone-400 pb-2">
+                                <span class="font-bold text-xs tracking-wider">COM-01 // Savia Ayala</span>
+                            </div>
+                            
+                            <div class="relative group overflow-hidden rounded bg-stone-900 border-2 border-stone-800 shadow-inner">
+                                <img 
+                                    src="perfilsavia.jpeg" 
+                                    alt="Elena - Retrato del Personaje" 
+                                    class="w-full h-80 sm:h-96 md:h-[430px] object-cover object-top filter grayscale contrast-125 group-hover:filter-none transition-all duration-500"/>
+                            </div>
+
+                            <div class="font-display text-2xl sm:text-3xl tracking-wide text-stone-900">ELENA</div>
+                            <p class="text-[11px] text-stone-700 leading-snug">
+                                Elena, de 25 años, mantiene económicamente a su familia trabajando en dos empleos. Tras el abandono de su madre, asumió responsabilidades desde joven. Es fuerte, responsable y maternal, pero guarda resentimiento hacia su padre alcohólico. Su complejo de salvadora la lleva a sacrificar su bienestar para proteger a su hermano.
+                            </p>
+                        </div>
+
+                        <!-- Botón interactivo para reproducir audición de Elena -->
+                        <div class="mt-4 pt-3 border-t border-dashed border-stone-400">
+                            <button 
+                                type="button" 
+                                class="w-full relative bg-stone-900 hover:bg-stone-950 text-stone-100 rounded py-2.5 px-3 flex items-center justify-center gap-2 border border-stone-700 hover:border-crimson shadow-md cursor-pointer transition-all font-mono font-bold text-xs group active:scale-95" 
+                                onclick="openMediaModal('Audición Elena - Savia Ayala', 'Video de audición Elena.', 'videos/elena.MP4')">
+                                <i class="fa-solid fa-play text-xs text-crimson group-hover:scale-110 transition-transform"></i>
+                                <span class="tracking-wider">VER AUDICIÓN DE CASTING</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Character 2: SAMUEL -->
+                    <div class="bg-ticket-bg text-ticket-text font-mono rounded-t p-4 sm:p-5 shadow-lg border-t-4 border-stone-800 ticket-edge-bottom flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center border-b border-stone-400 pb-2">
+                                <span class="font-bold text-xs tracking-wider">COM-02 // Luis Cuesta</span>
+                            </div>
+
+                            <div class="relative group overflow-hidden rounded bg-stone-900 border-2 border-stone-800 shadow-inner">
+                                <img 
+                                    src="perfilluis.jpeg" 
+                                    alt="Samuel - Retrato del Personaje" 
+                                    class="w-full h-80 sm:h-96 md:h-[430px] object-cover object-top filter grayscale contrast-125 group-hover:filter-none transition-all duration-500"/>
+                            </div>
+
+                            <div class="font-display text-2xl sm:text-3xl tracking-wide text-stone-900">SAMUEL</div>
+                            <p class="text-[11px] text-stone-700 leading-snug">
+                                Samuel, de 48 años, es un abogado exitoso que proyecta una imagen de padre y esposo ejemplar. Es carismático, inteligente y confiable, pero oculta su verdadera naturaleza. Aprovechando la confianza de su amistad con el padre de Elena, abusó de ella durante su infancia, mientras protege su reputación y su vida familiar.
+                            </p>
+                        </div>
+
+                        <!-- Botón interactivo para reproducir audición de Samuel -->
+                        <div class="mt-4 pt-3 border-t border-dashed border-stone-400">
+                            <button 
+                                type="button" 
+                                class="w-full relative bg-stone-900 hover:bg-stone-950 text-stone-100 rounded py-2.5 px-3 flex items-center justify-center gap-2 border border-stone-700 hover:border-stone-400 shadow-md cursor-pointer transition-all font-mono font-bold text-xs group active:scale-95" 
+                                onclick="openMediaModal('Audición Samuel - Luis Cuesta', 'Video de audición Samuel.', 'videos/samuel.MP4')">
+                                <i class="fa-solid fa-play text-xs text-stone-200 group-hover:scale-110 transition-transform"></i>
+                                <span class="tracking-wider">VER AUDICIÓN DE CASTING</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preproduction Technical Tabs -->
+            <div class="bg-dark-800 border border-dark-600 rounded-lg p-4 sm:p-7 space-y-5 w-full">
+                <!-- Navigation Tabs with swipe on mobile -->
+                <div class="flex overflow-x-auto no-scrollbar gap-2 border-b border-dark-600 pb-3" id="prepro-tabs">
+                    <button onclick="switchTab('guion')" class="tab-btn flex-shrink-0 px-3.5 py-2 text-xs font-mono uppercase rounded transition-colors bg-crimson text-white font-bold" data-tab="guion">
+                        <i class="fa-solid fa-file-lines mr-1"></i> Guión Literario
+                    </button>
+                    <button onclick="switchTab('shooting')" class="tab-btn flex-shrink-0 px-3.5 py-2 text-xs font-mono uppercase rounded transition-colors bg-dark-700 text-gray-300 hover:text-white" data-tab="shooting">
+                        <i class="fa-solid fa-list-check mr-1"></i> Shooting List
+                    </button>
+                    <button onclick="switchTab('storyboard')" class="tab-btn flex-shrink-0 px-3.5 py-2 text-xs font-mono uppercase rounded transition-colors bg-dark-700 text-gray-300 hover:text-white" data-tab="storyboard">
+                        <i class="fa-solid fa-images mr-1"></i> Storyboard
+                    </button>
+                    <button onclick="switchTab('rodaje-plan')" class="tab-btn flex-shrink-0 px-3.5 py-2 text-xs font-mono uppercase rounded transition-colors bg-dark-700 text-gray-300 hover:text-white" data-tab="rodaje-plan">
+                        <i class="fa-regular fa-calendar-check mr-1"></i> Plan de rodaje
+                    </button>
+                    <button onclick="switchTab('locaciones')" class="tab-btn flex-shrink-0 px-3.5 py-2 text-xs font-mono uppercase rounded transition-colors bg-dark-700 text-gray-300 hover:text-white" data-tab="locaciones">
+                        <i class="fa-solid fa-location-dot mr-1"></i> Locaciones
+                    </button>
+                    <button onclick="switchTab('presupuesto')" class="tab-btn flex-shrink-0 px-3.5 py-2 text-xs font-mono uppercase rounded transition-colors bg-dark-700 text-gray-300 hover:text-white" data-tab="presupuesto">
+                        <i class="fa-solid fa-calculator mr-1"></i> Presupuesto
+                    </button>
+                </div>
+
+                <!-- Tab Content: Guion -->
+                <div id="tab-guion" class="tab-panel space-y-4 font-mono text-xs sm:text-sm text-gray-300 bg-dark-900 p-4 sm:p-6 rounded border border-dark-700">
+                    <div class="text-stone-500 text-[11px] sm:text-xs">// EXTRACTO DEL GUIÓN LITERARIO (PÁG 9)</div>
+                    <div class="space-y-3 font-mono text-xs sm:text-sm">
+                        <p class="font-bold text-white">ESC. 14 FLASHBACK CUARTO - DÍA</p>
+                        <p class="text-gray-400 italic leading-relaxed">
+                            El sonido del restaurante desaparece por completo. La respiración de Elena se intensifica poco a poco. Entre cortes Elena pequeña ve desde
+                            su perspectiva un cuarto vacío. Una mano adulta sostiene con fuerza su pequeña muñeca. Un fragmento nuevamente de las cortinas del cuarto
+                            moviéndose con el aire. Elena pequeña forcejea, no se ve su rostro en ningún momento, tampoco el de Samuel. Samuel da un tirón a Elena. La
+                            puerta del cuarto se cierra.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-dark-700/70 flex justify-end">
+                        <a 
+                            href="https://drive.google.com/file/d/1bsvTkloRXqLfSeIfLsvXkxc6QVeQV1Lc/view?usp=sharing" 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            class="text-xs text-crimson-light hover:text-white flex items-center gap-1.5 transition-colors underline underline-offset-4">
+                            <span>Abrir archivo en PDF</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Shooting List -->
+                <div id="tab-shooting" class="tab-panel hidden space-y-3 font-mono text-xs">
+                    <div class="text-stone-500 text-[11px]">Producción Comanda 4 // Directoras: Valeria Zamarripa, Sharon García // Productora: Emilia Leyva</div>
+                    <div class="text-stone-500 text-[11px]">// EXTRACTO DEL SHOOTING LIST (Escena 14)</div>
+                    <div class="overflow-x-auto -mx-2 sm:mx-0">
+                        <table class="min-w-[620px] w-full text-left border-collapse border border-dark-700">
+                            <thead>
+                                <tr class="bg-dark-900 text-gray-300 border-b border-dark-700 text-[10px] sm:text-[11px] uppercase">
+                                    <th class="p-2.5 border-r border-dark-700">Escena</th>
+                                    <th class="p-2.5 border-r border-dark-700">Toma</th>
+                                    <th class="p-2.5 border-r border-dark-700">Ángulo</th>
+                                    <th class="p-2.5 border-r border-dark-700">Plano</th>
+                                    <th class="p-2.5 border-r border-dark-700">Movimiento</th>
+                                    <th class="p-2.5">Descripción de toma</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-gray-400 divide-y divide-dark-700 text-[11px]">
+                                <tr class="hover:bg-dark-700/50">
+                                    <td class="p-2.5 font-bold text-crimson-light border-r border-dark-700">14</td>
+                                    <td class="p-2.5 border-r border-dark-700">14.1</td>
+                                    <td class="p-2.5 border-r border-dark-700">Contrapicado</td>
+                                    <td class="p-2.5 border-r border-dark-700">PMC</td>
+                                    <td class="p-2.5 border-r border-dark-700">Fijo</td>
+                                    <td class="p-2.5">Elena pequeña ve un cuarto vacío. Una mano adulta sostiene con fuerza su muñeca.</td>
+                                </tr>
+                                <tr class="hover:bg-dark-700/50">
+                                    <td class="p-2.5 font-bold text-crimson-light border-r border-dark-700">14</td>
+                                    <td class="p-2.5 border-r border-dark-700">14.2</td>
+                                    <td class="p-2.5 border-r border-dark-700">Picado</td>
+                                    <td class="p-2.5 border-r border-dark-700">PM</td>
+                                    <td class="p-2.5 border-r border-dark-700">Fijo</td>
+                                    <td class="p-2.5">Cortinas del cuarto moviéndose con el aire.</td>
+                                </tr>
+                                <tr class="hover:bg-dark-700/50">
+                                    <td class="p-2.5 font-bold text-crimson-light border-r border-dark-700">14</td>
+                                    <td class="p-2.5 border-r border-dark-700">14.3</td>
+                                    <td class="p-2.5 border-r border-dark-700">Escorzo</td>
+                                    <td class="p-2.5 border-r border-dark-700">PM</td>
+                                    <td class="p-2.5 border-r border-dark-700">Fijo</td>
+                                    <td class="p-2.5">Elena pequeña forcejea. Samuel da un tirón a Elena.</td>
+                                </tr>
+                                <tr class="hover:bg-dark-700/50">
+                                    <td class="p-2.5 font-bold text-crimson-light border-r border-dark-700">14</td>
+                                    <td class="p-2.5 border-r border-dark-700">14.4</td>
+                                    <td class="p-2.5 border-r border-dark-700">Normal</td>
+                                    <td class="p-2.5 border-r border-dark-700">GPG</td>
+                                    <td class="p-2.5 border-r border-dark-700">Fijo</td>
+                                    <td class="p-2.5">La puerta del cuarto se cierra con violencia.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pt-3 border-t border-dark-700/70 flex justify-end">
+                        <a 
+                            href="https://drive.google.com/file/d/1xiZAYeT4ron1k2mGDDh3hoEcjB4q-1VL/view?usp=sharing" 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            class="text-xs text-crimson-light hover:text-white flex items-center gap-1.5 transition-colors underline underline-offset-4">
+                            <span>Abrir archivo en PDF</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Storyboard -->
+                <div id="tab-storyboard" class="tab-panel hidden space-y-4">
+                    <div class="border-b border-dark-700 pb-2 font-mono text-xs">
+                        <span class="text-stone-400 font-bold uppercase tracking-wider">// BOCETOS DE ENCUADRE & STORYBOARD</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                        <!-- Foto 01 -->
+                        <div class="storyboard-card bg-dark-900 border border-dark-700 hover:border-crimson/70 p-3 sm:p-4 rounded-lg space-y-2 transition-colors flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="aspect-video w-full bg-dark-800 border border-dark-600 rounded overflow-hidden relative group">
+                                    <img 
+                                        src="story/1.jpeg" 
+                                        alt="Escena 13" 
+                                        class="w-full h-full object-cover object-center filter contrast-125 brightness-90 group-hover:scale-105 group-hover:brightness-100 transition-all duration-300"/>
+                                </div>
+                                <div class="flex items-center justify-between pt-1">
+                                    <span class="text-xs sm:text-sm font-bold font-mono text-stone-100">Escena 13</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Foto 02 -->
+                        <div class="storyboard-card bg-dark-900 border border-dark-700 hover:border-crimson/70 p-3 sm:p-4 rounded-lg space-y-2 transition-colors flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="aspect-video w-full bg-dark-800 border border-dark-600 rounded overflow-hidden relative group">
+                                    <img 
+                                        src="story/2.jpeg" 
+                                        alt="Escena 15" 
+                                        class="w-full h-full object-cover object-center filter contrast-125 brightness-90 group-hover:scale-105 group-hover:brightness-100 transition-all duration-300"/>
+                                </div>
+                                <div class="flex items-center justify-between pt-1">
+                                    <span class="text-xs sm:text-sm font-bold font-mono text-stone-100">Escena 15</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Foto 03 -->
+                        <div class="storyboard-card bg-dark-900 border border-dark-700 hover:border-crimson/70 p-3 sm:p-4 rounded-lg space-y-2 transition-colors flex flex-col justify-between sm:col-span-2 lg:col-span-1">
+                            <div class="space-y-2">
+                                <div class="aspect-video w-full bg-dark-800 border border-dark-600 rounded overflow-hidden relative group">
+                                    <img 
+                                        src="story/4.jpeg" 
+                                        alt="Escena 17" 
+                                        class="w-full h-full object-cover object-center filter contrast-125 brightness-90 group-hover:scale-105 group-hover:brightness-100 transition-all duration-300"/>
+                                </div>
+                                <div class="flex items-center justify-between pt-1">
+                                    <span class="text-xs sm:text-sm font-bold font-mono text-stone-100">Escena 17</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-dark-700/70 flex justify-end">
+                        <a 
+                            href="https://drive.google.com/file/d/1f5gxJD5EQtyQUyrzOD9_H4DV2YIxWDZz/view?usp=sharing" 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            class="text-xs text-crimson-light hover:text-white flex items-center gap-1.5 transition-colors underline underline-offset-4">
+                            <span>Abrir archivo en PDF</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Plan de rodaje -->
+                <div id="tab-rodaje-plan" class="tab-panel hidden space-y-4 font-mono text-xs">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-dark-900 border border-dark-700 p-4 rounded space-y-2">
+                            <span class="text-crimson-light font-bold block">// Día 1</span>
+                            <ul class="space-y-1.5 text-gray-400 text-[11px] sm:text-xs">
+                                <li>• 06:00/07:00 - Llamado técnico y preparación general para entrar a cocina.</li>
+                                <li>• 07:00/09:00 - Grabar escenas 4 y 6</li>
+                                <li>• 09:00/10:00 - Descanso / Desayuno</li>
+                                <li>• 10:00/12:00 - Grabar escenas 3 y 16</li>
+                                <li>• 12:00/15:30 - Grabar escena 23</li>
+                            </ul>
+                        </div>
+                        <div class="bg-dark-900 border border-dark-700 p-4 rounded space-y-2">
+                            <span class="text-surgical-light font-bold block">// Día 2</span>
+                            <ul class="space-y-1.5 text-gray-400 text-[11px] sm:text-xs">
+                                <li>• 06:00/07:00 - Llamado técnico y preparación general para entrar a cocina.</li>
+                                <li>• 07:00/09:00 - Grabar escenas 11 y 17</li>
+                                <li>• 09:00/10:00 - Descanso / Desayuno</li>
+                                <li>• 10:00/15:30 - Grabar escenas 5, 7, 10 y 12</li>
+                                <li>• 15:30/16:30 - Descanso / Comida</li>
+                                <li>• 12:00/15:30 - Grabar escena 25</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-dark-700/70 flex justify-end">
+                        <a 
+                            href="https://drive.google.com/file/d/1SVc-qgVUYnrQECkhE1OvVIc_CpL1yRo4/view?usp=sharing" 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            class="text-xs text-crimson-light hover:text-white flex items-center gap-1.5 transition-colors underline underline-offset-4">
+                            <span>Abrir archivo en PDF</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div> 
+                </div>
+            
+                <!-- Tab Content: Locaciones -->
+                <div id="tab-locaciones" class="tab-panel hidden space-y-4 font-mono text-xs">
+                    <div class="border-b border-dark-700 pb-2">
+                        <span class="text-stone-400 font-bold uppercase tracking-wider">// SCOUTING</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 max-w-5xl mx-auto">
+                        <div class="locacion-card bg-dark-900 border border-dark-700 hover:border-crimson/70 p-3 sm:p-4 rounded-lg space-y-2 transition-colors flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="aspect-video w-full bg-dark-800 border border-dark-600 rounded overflow-hidden relative group">
+                                    <img 
+                                        src="cocina.jpg" 
+                                        alt="Locación 1: Cocina" 
+                                        class="w-full h-full object-cover object-center filter contrast-125 brightness-90 group-hover:scale-105 group-hover:brightness-100 transition-all duration-300">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none"></div>
+                                </div>
+                                <div class="flex items-center justify-between pt-1">
+                                    <span class="font-bold text-bone text-xs sm:text-sm">01. Cocina</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="locacion-card bg-dark-900 border border-dark-700 hover:border-surgical-light/70 p-3 sm:p-4 rounded-lg space-y-2 transition-colors flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="aspect-video w-full bg-dark-800 border border-dark-600 rounded overflow-hidden relative group">
+                                    <img 
+                                        src="comedor.jpg" 
+                                        alt="Locación 2: Comedor" 
+                                        class="w-full h-full object-cover object-center filter contrast-125 brightness-90 group-hover:scale-105 group-hover:brightness-100 transition-all duration-300">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none"></div>
+                                </div>
+                                <div class="flex items-center justify-between pt-1">
+                                    <span class="font-bold text-bone text-xs sm:text-sm">02. Comedor</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Presupuesto -->
+                <div id="tab-presupuesto" class="tab-panel hidden space-y-4 font-mono text-xs">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-dark-700 pb-2">
+                        <span class="text-stone-400 font-bold uppercase tracking-wider">// RESUMEN PRESUPUESTAL ESTIMADO</span>
+                        <span class="text-crimson-light font-bold text-xs sm:text-sm">TOTAL: $12,750 MXN</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+                        <div class="bg-dark-900 border border-dark-700 p-2.5 sm:p-3 rounded text-center">
+                            <span class="text-[10px] text-gray-500 uppercase block mb-1">Jornadas Rodaje</span>
+                            <span class="text-sm sm:text-base font-bold text-bone">4 Días</span>
+                        </div>
+                        <div class="bg-dark-900 border border-dark-700 p-2.5 sm:p-3 rounded text-center">
+                            <span class="text-[10px] text-gray-500 uppercase block mb-1">Equipo & Luces</span>
+                            <span class="text-sm sm:text-base font-bold text-surgical-light">$2,767</span>
+                        </div>
+                        <div class="bg-dark-900 border border-dark-700 p-2.5 sm:p-3 rounded text-center">
+                            <span class="text-[10px] text-gray-500 uppercase block mb-1">Arte & Alimentos</span>
+                            <span class="text-sm sm:text-base font-bold text-amber-400">$6,533</span>
+                        </div>
+                        <div class="bg-dark-900 border border-dark-700 p-2.5 sm:p-3 rounded text-center">
+                            <span class="text-[10px] text-gray-500 uppercase block mb-1">Viáticos</span>
+                            <span class="text-sm sm:text-base font-bold text-crimson-light">$3,150</span>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto border border-dark-700 rounded -mx-1 sm:mx-0">
+                        <table class="min-w-[580px] w-full text-left border-collapse text-[11px]">
+                            <thead>
+                                <tr class="bg-dark-900 text-gray-300 border-b border-dark-700 uppercase">
+                                    <th class="p-2.5 border-r border-dark-700">Restante: $300</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+
+                    <div class="pt-3 border-t border-dark-700/70 flex justify-end">
+                        <a 
+                            href="https://drive.google.com/file/d/1c8I-uT47FvT_uVZUyhscL9p7ZxGbF0Yt/view?usp=drive_link" 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            class="text-xs text-crimson-light hover:text-white flex items-center gap-1.5 transition-colors underline underline-offset-4">
+                            <span>Abrir archivo en PDF</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div> 
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: PRODUCCIÓN -->
+        <section id="produccion" class="space-y-8 sm:space-y-10 scroll-mt-20">
+            <div class="border-b border-dark-600 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="text-xs font-mono text-crimson-light uppercase tracking-widest block mb-1">04 //</span>
+                    <h2 class="font-display text-4xl sm:text-5xl tracking-wide text-bone">PRODUCCIÓN</h2>
+                </div>
+            </div>
+
+<!-- CREW TICKETS GRID -->
+            <div>
+                <div class="mb-6">
+                    <h3 class="font-display text-2xl sm:text-3xl text-bone tracking-wide">CREW VÉRTIGO</h3>
+                </div>
+                
+                <!-- Ajustado a 1 columna en celulares muy pequeños, 2 en tablets y 3 en pantallas medianas/grandes para darles el doble de espacio -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
+                    
+                    <!-- Crew 1: Producción -->
+                    <div class="crew-card bg-ticket-bg text-ticket-text font-mono p-5 sm:p-7 rounded-t border-t-4 border-crimson ticket-edge-bottom flex flex-col justify-between text-center group shadow-xl">
+                        <div class="space-y-4">
+                            <!-- Contenedor circular ampliado a 112px en móvil y hasta 144px en pantallas medianas -->
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 mx-auto rounded-full overflow-hidden border-2 sm:border-4 border-stone-800 shadow-xl bg-stone-300 relative">
+                                <img 
+                                    src="fotos/EMI.png" 
+                                    alt="Producción - Emilia" 
+                                    class="w-full h-full object-cover object-center filter grayscale contrast-125 group-hover:grayscale-0 transition-all duration-300"/>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="font-bold text-xs sm:text-sm tracking-wider leading-tight text-stone-900 uppercase">PRODUCTORA</div>
+                                <div class="text-xs sm:text-sm text-stone-700 font-bold">Emilia Leyva</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Crew 2: Dirección -->
+                    <div class="crew-card bg-ticket-bg text-ticket-text font-mono p-5 sm:p-7 rounded-t border-t-4 border-crimson ticket-edge-bottom flex flex-col justify-between text-center group shadow-xl">
+                        <div class="space-y-4">
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 mx-auto rounded-full overflow-hidden border-2 sm:border-4 border-stone-800 shadow-xl bg-stone-300 relative">
+                                <img 
+                                    src="fotos/VALE.png" 
+                                    alt="Dirección - Valeria Z" 
+                                    class="w-full h-full object-cover object-center filter grayscale contrast-125 group-hover:grayscale-0 transition-all duration-300"/>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="font-bold text-xs sm:text-sm tracking-wider leading-tight text-stone-900 uppercase">DIRECTORA</div>
+                                <div class="text-xs sm:text-sm text-stone-700 font-bold">Valeria Zamarripa</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Crew 3: Dirección -->
+                    <div class="crew-card bg-ticket-bg text-ticket-text font-mono p-5 sm:p-7 rounded-t border-t-4 border-crimson ticket-edge-bottom flex flex-col justify-between text-center group shadow-xl">
+                        <div class="space-y-4">
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 mx-auto rounded-full overflow-hidden border-2 sm:border-4 border-stone-800 shadow-xl bg-stone-300 relative">
+                                <img 
+                                    src="fotos/SHARON.png" 
+                                    alt="Dirección - Sharon" 
+                                    class="w-full h-full object-cover object-center filter grayscale contrast-125 group-hover:grayscale-0 transition-all duration-300"/>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="font-bold text-xs sm:text-sm tracking-wider leading-tight text-stone-900 uppercase">DIRECTORA</div>
+                                <div class="text-xs sm:text-sm text-stone-700 font-bold">Sharon García</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Crew 4: Fotografía -->
+                    <div class="crew-card bg-ticket-bg text-ticket-text font-mono p-5 sm:p-7 rounded-t border-t-4 border-crimson ticket-edge-bottom flex flex-col justify-between text-center group shadow-xl">
+                        <div class="space-y-4">
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 mx-auto rounded-full overflow-hidden border-2 sm:border-4 border-stone-800 shadow-xl bg-stone-300 relative">
+                                <img 
+                                    src="fotos/PARRA.png" 
+                                    alt="Foto - Alexis" 
+                                    class="w-full h-full object-cover object-center filter grayscale contrast-125 group-hover:grayscale-0 transition-all duration-300"/>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="font-bold text-xs sm:text-sm tracking-wider leading-tight text-stone-900 uppercase">DIRECTOR DE FOTOGRAFÍA</div>
+                                <div class="text-xs sm:text-sm text-stone-700 font-bold">Alexis Parra</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Crew 5: Arte -->
+                    <div class="crew-card bg-ticket-bg text-ticket-text font-mono p-5 sm:p-7 rounded-t border-t-4 border-crimson ticket-edge-bottom flex flex-col justify-between text-center group shadow-xl">
+                        <div class="space-y-4">
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 mx-auto rounded-full overflow-hidden border-2 sm:border-4 border-stone-800 shadow-xl bg-stone-300 relative">
+                                <img 
+                                    src="fotos/FLORES.png" 
+                                    alt="Arte - Valeria F" 
+                                    class="w-full h-full object-cover object-center filter grayscale contrast-125 group-hover:grayscale-0 transition-all duration-300"/>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="font-bold text-xs sm:text-sm tracking-wider leading-tight text-stone-900 uppercase">DRECTORA DE ARTE</div>
+                                <div class="text-xs sm:text-sm text-stone-700 font-bold">Valeria Flores</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Crew 6: Sonido -->
+                    <div class="crew-card bg-ticket-bg text-ticket-text font-mono p-5 sm:p-7 rounded-t border-t-4 border-crimson ticket-edge-bottom flex flex-col justify-between text-center group shadow-xl">
+                        <div class="space-y-4">
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 mx-auto rounded-full overflow-hidden border-2 sm:border-4 border-stone-800 shadow-xl bg-stone-300 relative">
+                                <img 
+                                    src="fotos/SANTI.png" 
+                                    alt="Sonido - Santiago" 
+                                    class="w-full h-full object-cover object-center filter grayscale contrast-125 group-hover:grayscale-0 transition-all duration-300"/>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="font-bold text-xs sm:text-sm tracking-wider leading-tight text-stone-900 uppercase">DIRECTOR DE SONIDO</div>
+                                <div class="text-xs sm:text-sm text-stone-700 font-bold">Santiago Cruz</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Set Logistics & Incident Report -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+                <div class="lg:col-span-7 bg-dark-800 border border-dark-600 rounded-lg p-5 sm:p-6 space-y-4">
+                    <h4 class="font-bold text-base sm:text-lg text-bone flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-crimson"></i> Equipo Técnico Utilizado
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono text-gray-300">
+                        <div class="bg-dark-900 p-3 rounded border border-dark-700">
+                            <span class="text-crimson-light font-bold block mb-1.5">FOTOGRAFÍA:</span>
+                            <ul class="space-y-1 text-[11px]">
+                                <li>• 2 Cámara Sony ILCE-6100</li>
+                                <li>• Lentes (18-55mm)</li>
+                                <li>• Cámara Canon T7 para Making off</li>
+                                <li>• 2 Tripies</li>
+                                <li>• Estabilizador Zhiyun Crane M3</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-dark-900 p-3 rounded border border-dark-700">
+                            <span class="text-surgical-light font-bold block mb-1.5">ILUMINACIÓN:</span>
+                            <ul class="space-y-1 text-[11px]">
+                                <li>• Godox SL-60 + Century + Difusor</li>
+                                <li>• 2 Barras de luz RGB</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-dark-900 p-3 rounded border border-dark-700">
+                            <span class="text-emerald-400 font-bold block mb-1.5">SONIDO:</span>
+                            <ul class="space-y-1 text-[11px]">
+                                <li>• Micrófono HyperX QuadCast</li>
+                                <li>• Micrófono filtro de pop malla metálica</li>
+                                <li>• Filtro Antipop y espuma suave</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-dark-800 border border-crimson/50 rounded-lg p-5 sm:p-6 space-y-3 relative">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-sm sm:text-base text-bone flex items-center gap-2">
+                            <i class="fa-solid fa-triangle-exclamation text-crimson"></i> Reporte de Imprevistos en Set
+                        </h4>
+                        <span class="text-[10px] font-mono text-crimson bg-crimson/10 px-2 py-0.5 rounded border border-crimson/30">RESUELTO</span>
+                    </div>
+                    <div class="text-xs font-mono text-gray-300 space-y-2">
+                        <p>
+                            <strong class="text-bone">Incidencia 01:</strong> Ruido de música al momento de grabar con sonido.
+                        </p>
+                        <p class="text-stone-400 italic">
+                            <strong class="text-crimson-light">Solución:</strong> Se bajó el volumen ambiental y en momentos clave se silenció temporalmente.
+                        </p>
+                        <p>
+                            <strong class="text-bone">Incidencia 02:</strong> Como el restaurante estaba en funcionamiento, no contábamos con disponibilidad constante en cocina.
+                        </p>
+                        <p class="text-stone-400 italic">
+                            <strong class="text-crimson-light">Solución:</strong> Monitoreamos los pedidos y el ritmo de los comensales para sincronizar las tomas en los descansos entre órdenes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DETRÁS DE CÁMARAS (BTS CAROUSEL) -->
+            <div class="bg-dark-800 border border-dark-600 rounded-lg p-4 sm:p-7 space-y-4 sm:space-y-6 relative">
+                <div class="border-b border-dark-600 pb-3 space-y-1">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-crimson animate-ping"></span>
+                        <span class="text-[11px] sm:text-xs font-mono text-crimson-light uppercase tracking-widest font-bold">// FOTOGRAFÍAS DEL RODAJE</span>
+                    </div>
+                    <h3 class="font-display text-3xl sm:text-4xl md:text-5xl text-bone tracking-wide leading-tight">
+                        DETRÁS DE CÁMARAS <span class="text-crimson-light">(BTS)</span>
+                    </h3>
+                </div>
+
+                <div class="relative group/carousel px-0 sm:px-2">
+                    <button 
+                        type="button" 
+                        onclick="moverCarruselBTS(-1)" 
+                        aria-label="Foto anterior"
+                        class="absolute left-1 sm:-left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 bg-dark-900/90 hover:bg-crimson text-white rounded-full border border-dark-500 hover:border-crimson shadow-2xl flex items-center justify-center transition-all duration-300 backdrop-blur-md active:scale-90 cursor-pointer">
+                        <i class="fa-solid fa-chevron-left text-xs sm:text-sm"></i>
+                    </button>
+
+                    <button 
+                        type="button" 
+                        onclick="moverCarruselBTS(1)" 
+                        aria-label="Foto siguiente"
+                        class="absolute right-1 sm:-right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 bg-dark-900/90 hover:bg-crimson text-white rounded-full border border-dark-500 hover:border-crimson shadow-2xl flex items-center justify-center transition-all duration-300 backdrop-blur-md active:scale-90 cursor-pointer">
+                        <i class="fa-solid fa-chevron-right text-xs sm:text-sm"></i>
+                    </button>
+
+                    <div id="bts-carousel-container" class="flex gap-3 sm:gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-3 pt-1 no-scrollbar select-none touch-pan-x">
+                        <div class="bts-slide w-[82vw] sm:w-[340px] md:w-[400px] aspect-[16/10] bg-dark-900 rounded-lg overflow-hidden border border-dark-700 hover:border-crimson/80 shadow-lg snap-center sm:snap-start flex-shrink-0 relative group transition-all duration-300">
+                            <img 
+                                src="IMG_4531.png" 
+                                alt="BTS 01" 
+                                class="w-full h-full object-cover object-center filter contrast-125 brightness-95 group-hover:scale-105 group-hover:brightness-105 transition-all duration-500">
+                            <span class="absolute top-2.5 left-2.5 text-[10px] font-mono bg-black/80 backdrop-blur-sm border border-crimson/60 text-white px-2 py-0.5 rounded font-bold uppercase tracking-wider">01 / 10</span>
+                        </div>
+
+                        <div class="bts-slide w-[82vw] sm:w-[340px] md:w-[400px] aspect-[16/10] bg-dark-900 rounded-lg overflow-hidden border border-dark-700 hover:border-crimson/80 shadow-lg snap-center sm:snap-start flex-shrink-0 relative group transition-all duration-300">
+                            <img 
+                                src="IMG_4530.png" 
+                                alt="BTS 02" 
+                                class="w-full h-full object-cover object-center filter contrast-125 brightness-95 group-hover:scale-105 group-hover:brightness-105 transition-all duration-500">
+                            <span class="absolute top-2.5 left-2.5 text-[10px] font-mono bg-black/80 backdrop-blur-sm border border-crimson/60 text-white px-2 py-0.5 rounded font-bold uppercase tracking-wider">02 / 10</span>
+                        </div>
+
+                        <div class="bts-slide w-[82vw] sm:w-[340px] md:w-[400px] aspect-[16/10] bg-dark-900 rounded-lg overflow-hidden border border-dark-700 hover:border-crimson/80 shadow-lg snap-center sm:snap-start flex-shrink-0 relative group transition-all duration-300">
+                            <img 
+                                src="IMG_6378.jpeg" 
+                                alt="BTS 03" 
+                                class="w-full h-full object-cover object-center filter contrast-125 brightness-95 group-hover:scale-105 group-hover:brightness-105 transition-all duration-500">
+                            <span class="absolute top-2.5 left-2.5 text-[10px] font-mono bg-black/80 backdrop-blur-sm border border-crimson/60 text-white px-2 py-0.5 rounded font-bold uppercase tracking-wider">03 / 10</span>
+                        </div>
+
+                        <div class="bts-slide w-[82vw] sm:w-[340px] md:w-[400px] aspect-[16/10] bg-dark-900 rounded-lg overflow-hidden border border-dark-700 hover:border-crimson/80 shadow-lg snap-center sm:snap-start flex-shrink-0 relative group transition-all duration-300">
+                            <img 
+                                src="IMG_633.jpeg" 
+                                alt="BTS 04" 
+                                class="w-full h-full object-cover object-center filter contrast-125 brightness-95 group-hover:scale-105 group-hover:brightness-105 transition-all duration-500">
+                            <span class="absolute top-2.5 left-2.5 text-[10px] font-mono bg-black/80 backdrop-blur-sm border border-crimson/60 text-white px-2 py-0.5 rounded font-bold uppercase tracking-wider">04 / 10</span>
+                        </div>
+
+                        <div class="bts-slide w-[82vw] sm:w-[340px] md:w-[400px] aspect-[16/10] bg-dark-900 rounded-lg overflow-hidden border border-dark-700 hover:border-crimson/80 shadow-lg snap-center sm:snap-start flex-shrink-0 relative group transition-all duration-300">
+                            <img 
+                                src="IMG_4521.png" 
+                                alt="BTS 05" 
+                                class="w-full h-full object-cover object-center filter contrast-125 brightness-95 group-hover:scale-105 group-hover:brightness-105 transition-all duration-500">
+                            <span class="absolute top-2.5 left-2.5 text-[10px] font-mono bg-black/80 backdrop-blur-sm border border-crimson/60 text-white px-2 py-0.5 rounded font-bold uppercase tracking-wider">05 / 10</span>
+                        </div>
+
+                        <div class="bts-slide w-[82vw] sm:w-[340px] md:w-[400px] aspect-[16/10] bg-dark-900 rounded-lg overflow-hidden border border-dark-700 hover:border-crimson/80 shadow-lg snap-center sm:snap-start flex-shrink-0 relative group transition-all duration-300">
+                            <img 
+                                src="IMG_6373.JPG" 
+                                alt="BTS 06" 
+                                class="w-full h-full object-cover object-center filter contrast-125 brightness-95 group-hover:scale-105 group-hover:brightness-105 transition-all duration-500">
+                            <span class="absolute top-2.5 left-2.5 text-[10px] font-mono bg-black/80 backdrop-blur-sm border border-crimson/60 text-white px-2 py-0.5 rounded font-bold uppercase tracking-wider">06 / 10</span>
+                        </div>
+
+                        <div class="bts-slide w-[82vw] sm:w-[340px] md:w-[400px] aspect-[16/10] bg-dark-900 rounded-lg overflow-hidden border border-dark-700 hover:border-crimson/80 shadow-lg snap-center sm:snap-start flex-shrink-0 relative group transition-all duration-300">
+                            <img 
+                                src="IMG_6385.jpeg" 
+                                alt="BTS 07" 
+                                class="w-full h-full object-cover object-center filter contrast-125 brightness-95 group-hover:scale-105 group-hover:brightness-105 transition-all duration-500">
+                            <span class="absolute top-2.5 left-2.5 text-[10px] font-mono bg-black/80 backdrop-blur-sm border border-crimson/60 text-white px-2 py-0.5 rounded font-bold uppercase tracking-wider">07 / 10</span>
+                        </div>
+
+                        <div class="bts-slide w-[82vw] sm:w-[340px] md:w-[400px] aspect-[16/10] bg-dark-900 rounded-lg overflow-hidden border border-dark-700 hover:border-crimson/80 shadow-lg snap-center sm:snap-start flex-shrink-0 relative group transition-all duration-300">
+                            <img 
+                                src="IMG_6379.jpeg" 
+                                alt="BTS 08" 
+                                class="w-full h-full object-cover object-center filter contrast-125 brightness-95 group-hover:scale-105 group-hover:brightness-105 transition-all duration-500">
+                            <span class="absolute top-2.5 left-2.5 text-[10px] font-mono bg-black/80 backdrop-blur-sm border border-crimson/60 text-white px-2 py-0.5 rounded font-bold uppercase tracking-wider">08 / 10</span>
+                        </div>
+
+                        <div class="bts-slide w-[82vw] sm:w-[340px] md:w-[400px] aspect-[16/10] bg-dark-900 rounded-lg overflow-hidden border border-dark-700 hover:border-crimson/80 shadow-lg snap-center sm:snap-start flex-shrink-0 relative group transition-all duration-300">
+                            <img 
+                                src="IMG_6285.jpeg" 
+                                alt="BTS 09" 
+                                class="w-full h-full object-cover object-center filter contrast-125 brightness-95 group-hover:scale-105 group-hover:brightness-105 transition-all duration-500">
+                            <span class="absolute top-2.5 left-2.5 text-[10px] font-mono bg-black/80 backdrop-blur-sm border border-crimson/60 text-white px-2 py-0.5 rounded font-bold uppercase tracking-wider">09 / 10</span>
+                        </div>
+
+                        <div class="bts-slide w-[82vw] sm:w-[340px] md:w-[400px] aspect-[16/10] bg-dark-900 rounded-lg overflow-hidden border border-dark-700 hover:border-crimson/80 shadow-lg snap-center sm:snap-start flex-shrink-0 relative group transition-all duration-300">
+                            <img 
+                                src="IMG_4513.png" 
+                                alt="BTS 10" 
+                                class="w-full h-full object-cover object-center filter contrast-125 brightness-95 group-hover:scale-105 group-hover:brightness-105 transition-all duration-500">
+                            <span class="absolute top-2.5 left-2.5 text-[10px] font-mono bg-black/80 backdrop-blur-sm border border-crimson/60 text-white px-2 py-0.5 rounded font-bold uppercase tracking-wider">10 / 10</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: DIFUSIÓN -->
+        <section id="difusion" class="space-y-6 sm:space-y-8 scroll-mt-20">
+            <div class="border-b border-crimson pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="text-xs font-mono text-crimson-light uppercase tracking-widest block mb-1">06 //</span>
+                    <h2 class="font-display text-4xl sm:text-5xl tracking-wide text-bone">DIFUSIÓN & MARKETING</h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+                <!-- Póster Oficial -->
+                <div class="lg:col-span-5 bg-dark-800 border border-dark-600 p-5 rounded-lg text-center space-y-3">
+                    <span class="text-xs font-mono text-crimson uppercase tracking-widest block font-bold">PÓSTER OFICIAL</span>
+                    <div class="relative group overflow-hidden rounded border-2 border-dark-600 bg-dark-900 aspect-[2/3] flex flex-col items-center justify-center p-2 sm:p-4">
+                        <img 
+                            src="INSTAGRAM 2.png" 
+                            alt="Póster Comanda 4" 
+                            class="w-full h-full object-cover rounded shadow-lg">
+                    </div>
+                </div>
+
+                <!-- Paleta y Tipografías -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="bg-dark-800 border border-dark-600 p-4 sm:p-6 rounded-lg space-y-3">
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-1">
+                            <h3 class="font-display text-xl sm:text-2xl text-bone">PALETA CROMÁTICA OFICIAL</h3>
+                            <span class="text-[10px] sm:text-[11px] font-mono text-gray-400">Toca cualquier color para copiar HEX</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+                            <div onclick="copyHex('#0D0D0D')" class="cursor-pointer group p-2.5 bg-dark-900 rounded border border-dark-600 hover:border-white transition-all text-center active:scale-95">
+                                <div class="h-12 sm:h-14 w-full rounded mb-1.5 border border-stone-800" style="background-color: #0D0D0D;"></div>
+                                <div class="font-bold text-[11px] text-bone truncate">Negro Carbón</div>
+                                <div class="font-mono text-[10px] text-gray-400 group-hover:text-crimson-light">#0D0D0D</div>
+                            </div>
+
+                            <div onclick="copyHex('#8E0000')" class="cursor-pointer group p-2.5 bg-dark-900 rounded border border-dark-600 hover:border-crimson-light transition-all text-center active:scale-95">
+                                <div class="h-12 sm:h-14 w-full rounded mb-1.5 shadow-lg" style="background-color: #8E0000;"></div>
+                                <div class="font-bold text-[11px] text-bone truncate">Rojo Sangre</div>
+                                <div class="font-mono text-[10px] text-gray-400 group-hover:text-crimson-light">#8E0000</div>
+                            </div>
+
+                            <div onclick="copyHex('#1F3B34')" class="cursor-pointer group p-2.5 bg-dark-900 rounded border border-dark-600 hover:border-emerald-400 transition-all text-center active:scale-95">
+                                <div class="h-12 sm:h-14 w-full rounded mb-1.5 shadow-lg" style="background-color: #1F3B34;"></div>
+                                <div class="font-bold text-[11px] text-bone truncate">Verde Quirúrgico</div>
+                                <div class="font-mono text-[10px] text-gray-400 group-hover:text-emerald-400">#1F3B34</div>
+                            </div>
+
+                            <div onclick="copyHex('#F5F5F0')" class="cursor-pointer group p-2.5 bg-dark-900 rounded border border-dark-600 hover:border-white transition-all text-center active:scale-95">
+                                <div class="h-12 sm:h-14 w-full rounded mb-1.5" style="background-color: #F5F5F0;"></div>
+                                <div class="font-bold text-[11px] text-stone-900 bg-bone rounded px-1 truncate">Blanco Hueso</div>
+                                <div class="font-mono text-[10px] text-gray-400 group-hover:text-bone">#F5F5F0</div>
+                            </div>
+                        </div>
+
+                        <div id="copy-toast" class="opacity-0 transition-opacity duration-300 text-center font-mono text-xs text-emerald-400 py-1 bg-surgical/30 rounded border border-surgical-light">
+                            ¡Código copiado al portapapeles!
+                        </div>
+                    </div>
+
+                    <div class="bg-dark-800 border border-dark-600 p-4 sm:p-6 rounded-lg space-y-3">
+                        <h3 class="font-display text-xl sm:text-2xl text-bone">TIPOGRAFÍAS</h3>
+                        <div class="space-y-3 text-xs font-mono">
+                            <div class="border-b border-dark-700 pb-2">
+                                <div class="text-stone-400 uppercase text-[10px] mb-0.5">Logo</div>
+                                <div class="font-logo text-xl sm:text-2xl text-bone tracking-wider">DCC - ASH</div>
+                            </div>
+                            <div class="border-b border-dark-700 pb-2">
+                                <div class="text-stone-400 uppercase text-[10px] mb-0.5">Titulares</div>
+                                <div class="font-display text-xl sm:text-2xl text-bone tracking-wider">BEBAS NEUE</div>
+                            </div>
+                            <div class="border-b border-dark-700 pb-2">
+                                <div class="text-stone-400 uppercase text-[10px] mb-0.5">Subtítulos & Comandas</div>
+                                <div class="font-mono text-xs sm:text-sm text-stone-200">Courier Prime</div>
+                            </div>
+                            <div>
+                                <div class="text-stone-400 uppercase text-[10px] mb-0.5">Cuerpo</div>
+                                <div class="font-sans text-xs sm:text-sm text-gray-300">Inter UI</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trailer Module & Promotional Capsules -->
+            <div class="bg-dark-800 border border-dark-600 rounded-lg p-4 sm:p-7 space-y-5">
+                <div class="border-b border-dark-600 pb-3">
+                    <h3 class="font-display text-2xl sm:text-3xl text-bone tracking-wide">TRÁILER Y CÁPSULAS PROMOCIONALES</h3>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center">
+                    <div class="lg:col-span-7">
+                        <div class="bg-dark-900 border border-dark-600 rounded-lg p-3 sm:p-4 space-y-3">
+                            <div class="flex justify-between items-center text-[11px] sm:text-xs font-mono">
+                                <span class="text-crimson-light font-bold truncate"><i class="fa-solid fa-play mr-1"></i> TRAILER OFICIAL</span>
+                                <span class="text-gray-400 text-[10px] sm:text-xs">Full HD</span>
+                            </div>
+                            <div class="relative aspect-video bg-black rounded overflow-hidden flex flex-col items-center justify-center border border-dark-700 group cursor-pointer hover:border-crimson transition-all" onclick="openMediaModal('Tráiler Comanda 4', 'Reproductor del corte oficial del tráiler cinematográfico de Comanda 4.', 'videos/trailer.mp4')">
+                                <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-crimson/80 flex items-center justify-center group-hover:scale-110 group-hover:bg-crimson transition-all shadow-xl">
+                                    <i class="fa-solid fa-play text-xl sm:text-2xl text-white ml-1"></i>
+                                </div>
+                                <span class="font-mono text-[11px] sm:text-xs text-gray-400 mt-2 sm:mt-3 group-hover:text-white">VER TRAILER</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-3">
+                        <div class="text-xs font-mono text-stone-300 font-bold uppercase tracking-wider">
+                            CÁPSULAS DE ENTREVISTA / MAKING OFF
+                        </div>
+
+                        <div class="bg-dark-900 border border-dark-700 p-3 sm:p-4 rounded flex items-center gap-3 sm:gap-4 hover:border-surgical transition-colors cursor-pointer group active:scale-[0.98]" onclick="openMediaModal('Making Off: Detrás de Cámaras', 'Detrás de cámaras del rodaje de Comanda 4.', 'videos/makingoff.mp4')">
+                            <div class="w-16 h-12 sm:w-20 sm:h-14 bg-dark-700 rounded flex-shrink-0 flex items-center justify-center border border-dark-600 group-hover:border-surgical">
+                                <i class="fa-solid fa-video text-gray-400 group-hover:text-emerald-400"></i>
+                            </div>
+                            <div class="space-y-0.5">
+                                <span class="text-xs font-bold text-bone block leading-snug">Making Off</span>
+                                <p class="text-[11px] text-gray-400 font-mono">Detrás de cámaras de Comanda 4.</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-dark-700/70 flex justify-end">
+                            <a 
+                                href="https://instagram.com/estudiosvertigo?cplk=cDlmZG40MXMyanVv" 
+                                target="_blank" 
+                                rel="noopener noreferrer" 
+                                class="text-xs text-crimson-light hover:text-white flex items-center gap-1.5 transition-colors underline underline-offset-4">
+                                <span>Instagram Vértigo</span>
+                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal de Reproducción de Video -->
+    <div id="media-modal" class="fixed inset-0 bg-black/95 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 sm:p-6" onclick="handleModalBackdropClick(event)">
+        <div class="bg-dark-800 border border-dark-600 max-w-2xl w-full rounded-lg overflow-hidden shadow-2xl flex flex-col justify-between p-4 sm:p-6 relative">
+            <div class="flex justify-between items-center border-b border-dark-600 pb-3 mb-3">
+                <div class="flex items-center gap-2 pr-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-crimson animate-pulse"></span>
+                    <h3 id="modal-title" class="font-display text-xl sm:text-2xl text-bone tracking-wide truncate">VIDEO REPRODUCTOR</h3>
+                </div>
+                <button onclick="closeMediaModal()" class="text-gray-400 hover:text-white text-xl p-1.5 focus:outline-none">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="w-full aspect-video bg-black rounded overflow-hidden relative border border-dark-700">
+                <video id="modal-video" controls playsinline class="w-full h-full object-contain">
+                    <source src="" type="video/mp4">
+                </video>
+            </div>
+
+            <p id="modal-desc" class="font-mono text-xs text-gray-300 mt-3"></p>
+
+            <div class="mt-4 pt-3 border-t border-dark-700 flex justify-end font-mono text-xs">
+                <button onclick="closeMediaModal()" class="px-4 py-1.5 bg-crimson hover:bg-crimson-light text-white rounded font-bold uppercase text-[11px] cursor-pointer transition-colors">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-16 sm:mt-24 border-t border-dark-700/80 bg-dark-900 py-8 sm:py-12 text-center text-xs font-mono text-gray-500 space-y-2 px-4">
+        <div class="flex items-center justify-center gap-2 sm:gap-3 flex-wrap">
+            <span class="font-logo text-xl sm:text-2xl text-bone tracking-widest">COMANDA 4</span>
+            <span>•</span>  
+            <span class="font-logo text-limevertigo font-bold">VÉRTIGO</span>
+        </div>
+        <p class="text-[10px] text-gray-600">© 2026 Vértigo Producciones. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('hamburger-icon');
+            if (!menu) return;
+            const isHidden = menu.classList.contains('hidden');
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('hamburger-icon');
+            if (menu && !menu.classList.contains('hidden')) {
+                menu.classList.add('hidden');
+                if (icon) {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                }
+            }
+        }
+
+        function switchTab(tabId) {
+            const panels = document.querySelectorAll('.tab-panel');
+            panels.forEach(panel => panel.classList.add('hidden'));
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-crimson', 'text-white', 'font-bold');
+                btn.classList.add('bg-dark-700', 'text-gray-300');
+            });
+
+            const activePanel = document.getElementById('tab-' + tabId);
+            if (activePanel) {
+                activePanel.classList.remove('hidden');
+            }
+
+            const activeBtn = document.querySelector(`[data-tab="${tabId}"]`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-dark-700', 'text-gray-300');
+                activeBtn.classList.add('bg-crimson', 'text-white', 'font-bold');
+            }
+        }
+
+        function moverCarruselBTS(direction) {
+            const container = document.getElementById('bts-carousel-container');
+            if (!container) return;
+            const slide = container.querySelector('.bts-slide');
+            const slideWidth = slide ? slide.offsetWidth + 16 : 300;
+            
+            const maxScroll = container.scrollWidth - container.clientWidth;
+            if (direction > 0 && container.scrollLeft >= maxScroll - 20) {
+                container.scrollTo({ left: 0, behavior: 'smooth' });
+            } else if (direction < 0 && container.scrollLeft <= 20) {
+                container.scrollTo({ left: maxScroll, behavior: 'smooth' });
+            } else {
+                container.scrollBy({ left: direction * slideWidth, behavior: 'smooth' });
+            }
+        }
+
+        function openMediaModal(title, desc, videoSrc) {
+            const modal = document.getElementById('media-modal');
+            const titleEl = document.getElementById('modal-title');
+            const descEl = document.getElementById('modal-desc');
+            const videoEl = document.getElementById('modal-video');
+
+            if (!modal || !videoEl) return;
+
+            titleEl.textContent = title || 'VIDEO REPRODUCTOR';
+            descEl.textContent = desc || '';
+
+            if (videoSrc) {
+                videoEl.src = videoSrc;
+                videoEl.load();
+                videoEl.play().catch(e => console.log('Reproducción automática prevenida por el navegador'));
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeMediaModal() {
+            const modal = document.getElementById('media-modal');
+            const videoEl = document.getElementById('modal-video');
+            if (videoEl) {
+                videoEl.pause();
+                videoEl.src = '';
+            }
+            if (modal) {
+                modal.classList.add('hidden');
+            }
+        }
+
+        function handleModalBackdropClick(event) {
+            if (event.target.id === 'media-modal') {
+                closeMediaModal();
+            }
+        }
+
+        function copyHex(hexCode) {
+            copyToClipboard(hexCode);
+            const toast = document.getElementById('copy-toast');
+            if (toast) {
+                toast.textContent = `¡Código ${hexCode} copiado al portapapeles!`;
+                toast.classList.remove('opacity-0');
+                setTimeout(() => {
+                    toast.classList.add('opacity-0');
+                }, 2500);
+            }
+        }
+
+        function copyToClipboard(text) {
+            const tempInput = document.createElement("input");
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+        }
+    </script>
+</body>
+</html>
